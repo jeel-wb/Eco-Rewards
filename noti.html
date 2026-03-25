@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco-Reward | Notifications</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .nav {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            background-color: #1b5e20;
+            color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 15px; }
+        .logo { width: 45px; height: auto; filter: brightness(0) invert(1); }
+        .logo-text { font-size: 24px; font-weight: bold; }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 450px 1fr;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Notification Section */
+        .notification-section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .back-nav { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+        .back-link { text-decoration: none; color: #333; font-size: 20px; transition: 0.3s; }
+        .back-link:hover { color: #1b5e20; }
+
+        .section-title {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #666;
+            letter-spacing: 1px;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title::after { content: ""; flex: 1; height: 1px; background: #eee; }
+
+        .notification-card {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            border-left: 4px solid #4caf50;
+        }
+
+        .user-info { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+        .user-avatar { width: 35px; height: 35px; background: #ddd; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .notif-text { font-size: 14px; color: #333; font-weight: 500; }
+        .score-badge { font-size: 12px; color: #1b5e20; background: #e8f5e9; padding: 4px 8px; border-radius: 5px; display: inline-block; }
+
+        .promo-text { font-size: 13px; color: #666; line-height: 1.6; margin-top: 10px; }
+
+        /* Feedback Section */
+        .feedback-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .feedback-title { font-size: 32px; color: #1b5e20; margin-bottom: 30px; text-align: center; }
+
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: bold; color: #555; }
+        
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: 0.3s;
+            outline: none;
+        }
+        .input-field:focus { border-color: #4caf50; background-color: #f1f8e9; }
+
+        .textarea-field { min-height: 150px; resize: vertical; }
+
+        .submit-button {
+            width: 100%;
+            padding: 18px;
+            background-color: #312b88;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-button:hover { background-color: #1a155a; transform: translateY(-2px); }
+
+        .footer {
+            background-color: #1b5e20;
+            padding: 30px 5%;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 991px) {
+            .main-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="nav">
+        <div class="logo-container">
+            <img src="https://cdn.builder.io/api/v1/image/assets/TEMP/903c20b03517f17f6e35981319135ff19bc99b0e" alt="logo" class="logo" />
+            <h1 class="logo-text">Eco-Reward</h1>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="notification-section">
+            <div class="back-nav">
+                <a href="profail.html" class="back-link"><i class="fa-solid fa-circle-arrow-left"></i></a>
+                <h2>Notifications</h2>
+            </div>
+
+            <div class="section-title">Today</div>
+            <div class="notification-card">
+                <div class="user-info">
+                    <div class="user-avatar">👤</div>
+                    <span class="notif-text"><strong>xyz123</strong> started following you</span>
+                </div>
+                <span class="score-badge">Goal Reached: 1250 score completed</span>
+            </div>
+
+            <div class="section-title">This Week</div>
+            <div class="notification-card" style="border-left-color: #2196f3;">
+                <p class="promo-text">
+                    Complete your weekly tasks to earn a <strong>Bonus Reward!</strong><br>
+                    Make your day special with Eco-Reward.
+                </p>
+            </div>
+
+            <div class="section-title">This Month</div>
+            <div class="notification-card" style="border-left-color: #ff9800;">
+                <p class="promo-text">Check out the new global leaderboard for March.</p>
+            </div>
+        </section>
+
+        <section class="feedback-section">
+            <div class="feedback-container">
+                <h2 class="feedback-title">Feedback</h2>
+                <form action="under.html">
+                    <div class="input-group">
+                        <label>Your Name</label>
+                        <input type="text" placeholder="e.g. Jeel Suthar" class="input-field" required />
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email ID</label>
+                        <input type="email" placeholder="example@mail.com" class="input-field" required />
+                    </div>
+
+                    <div class="input-group">
+                        <label>Your Message</label>
+                        <textarea placeholder="How can we improve?" class="input-field textarea-field" required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-button">Send Feedback</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div style="font-size: 13px;">
+            <p>© 2026 Eco Reward. All rights reserved.</p>
+            <p>Support: jeelsuthar1007@gmail.com</p>
+        </div>
+        <a href="under.html" style="color: #81c784; text-decoration: none; font-size: 13px;">Privacy Policy</a>
+    </footer>
+</body>
+</html>

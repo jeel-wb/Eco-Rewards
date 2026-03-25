@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Reward - Games</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        /* General Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0f172a; /* Deep dark blue-black */
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #15803d; /* Darker Green */
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .eco { color: #4ade80; } /* Neon Green */
+
+        /* Container */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            justify-content: center;
+            align-items: stretch;
+        }
+
+        /* Game Section */
+        .game-section {
+            flex: 1;
+            min-width: 320px;
+            max-width: 480px;
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            padding: 35px 25px;
+            border-radius: 24px;
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #94a3b8;
+            font-size: 24px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover { color: #4ade80; transform: translateX(-5px); }
+
+        .game-logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            border: 4px solid #facc15; /* Golden Yellow */
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.3);
+            object-fit: cover;
+        }
+
+        .game-title {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .play-btn {
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 16px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 10px 20px rgba(34, 197, 94, 0.3);
+        }
+
+        .play-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(34, 197, 94, 0.5);
+            filter: brightness(1.1);
+        }
+
+        /* Game List */
+        .game-list {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .game-item {
+            text-align: center;
+            flex: 1;
+            transition: 0.3s;
+            opacity: 0.6;
+        }
+
+        .game-item:hover { opacity: 1; transform: scale(1.1); }
+        .game-item.active { opacity: 1; }
+
+        .game-item img {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 2px solid transparent;
+            margin-bottom: 8px;
+        }
+
+        .game-item.active img { border-color: #facc15; box-shadow: 0 0 10px rgba(250, 204, 21, 0.5); }
+
+        .game-item p { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* About Section */
+        .about-section {
+            flex: 1.2;
+            min-width: 320px;
+        }
+
+        .about-card {
+            background-color: #1e293b;
+            padding: 40px;
+            border-radius: 24px;
+            border-left: 6px solid #22c55e;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .about-card h2 {
+            margin-bottom: 25px;
+            font-size: 28px;
+            color: #4ade80;
+        }
+
+        .about-card p {
+            color: #cbd5e1;
+            font-size: 18px;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .how-to-play {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #38bdf8; /* Sky Blue */
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .how-to-play:hover { color: #7dd3fc; transform: translateX(5px); }
+
+        /* Footer */
+        footer {
+            background-color: #064e3b;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        footer p { opacity: 0.8; font-size: 14px; margin-bottom: 10px; }
+        footer a { color: #facc15; text-decoration: none; font-weight: bold; }
+
+        /* Responsive Fixes */
+        @media (max-width: 768px) {
+            .container { padding: 20px 15px; }
+            .game-section { padding: 30px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <span class="eco">eco</span> Reward Games
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="game-section">
+                <a href="reward.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+                
+                <div class="game-card">
+                    <img src="icon.jpeg" alt="Tree Grow Logo" class="game-logo">
+                    <h2 class="game-title">Tree Grow</h2>
+                    <a href="under.html" class="play-btn">START GAME</a>
+                    
+                    <div class="game-list">
+                        <div class="game-item active">
+                            <img src="icon.jpeg" alt="Tree Grow">
+                            <p>Tree Grow</p>
+                        </div>
+                        <div class="game-item" onclick="location.href='under.html'">
+                            <img src="Game1.jpeg" alt="Forest Run">
+                            <p>Forest Run</p>
+                        </div>
+                        <div class="game-item" onclick="location.href='under.html'">
+                            <img src="Game2.jpeg" alt="Water Sort">
+                            <p>Water Sort</p>
+                        </div>
+                        <div class="game-item" onclick="location.href='under.html'">
+                            <img src="game3.jpeg" alt="Eco Quiz">
+                            <p>Eco Quiz</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-section">
+                <div class="about-card">
+                    <h2><i class="fa-solid fa-seedling"></i> Why Play?</h2>
+                    <p>
+                        Virtual forests today, real forests tomorrow! Our simulation games allow you to experience the delicate balance of nature. 
+                        By managing water, sunlight, and soil, you're not just playing — you're learning sustainability.
+                    </p>
+                    <p>
+                        Every level you clear and every tree you grow contributes to your <b>Eco-Points balance</b>, which can be redeemed for real-world rewards.
+                    </p>
+                    <a href="under.html" class="how-to-play">
+                        Check Tutorial <i class="fa-solid fa-circle-play"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Eco-Reward Studio. Greener planet, fun gaming.</p>
+        <p><i class="fa-solid fa-envelope"></i> jeelsuthar1007@gmail.com</p>
+        <a href="under.html">Privacy & Terms</a>
+    </footer>
+
+</body>
+</html>

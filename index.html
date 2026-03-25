@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco-Reward Login</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inknut Antiqua", serif;
+            background-color: #2fbf2d;
+        }
+
+        .login-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            border-radius: 35px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px; /* કાર્ડની સાઈઝ થોડી ઘટાડી છે જેથી તે લુકમાં સારું લાગે */
+            background-color: #d9d9d9;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .logo-container {
+            margin-bottom: 30px;
+        }
+
+        .logo-image {
+            width: 120px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .logo-text {
+            color: #115e20;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Buttons Style */
+        .btn {
+            width: 100%;
+            height: 70px;
+            border-radius: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .login-button {
+            color: white;
+            background-color: #15085e;
+        }
+
+        .register-button {
+            color: black;
+            background-color: #f0e2e2;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .line {
+            flex: 1;
+            height: 1px;
+            background: #888;
+        }
+
+        .or-text {
+            padding: 0 15px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        /* Responsive Styles (Mobile) */
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px;
+                border-radius: 25px;
+            }
+
+            .logo-text {
+                font-size: 22px;
+            }
+
+            .btn {
+                height: 60px;
+                font-size: 20px;
+            }
+
+            .logo-image {
+                width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="login-section">
+        <article class="card">
+            <header class="logo-container">
+                <img
+                    src="https://cdn.builder.io/api/v1/image/assets/TEMP/3c1a94bb2c06c70c9934c2ce3059720a1b66bc03"
+                    alt="Eco-Reward Logo"
+                    class="logo-image"
+                />
+                <h1 class="logo-text">Eco-Reward</h1>
+            </header>
+
+            <div class="button-container">
+                <a href="login.html" class="btn login-button">Login</a>
+
+                <div class="divider">
+                    <span class="line"></span>
+                    <span class="or-text">or</span>
+                    <span class="line"></span>
+                </div>
+
+                <a href="Regi.html" class="btn register-button">Register</a>
+
+                <div class="divider">
+                    <span class="line"></span>
+                    <span class="or-text">or</span>
+                    <span class="line"></span>
+                </div>
+
+                <a href="home.html" class="btn register-button">Direct</a>
+
+            </div>
+        </article>
+    </main>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco-Reward Program</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Readable font */
+            background: linear-gradient(135deg, #2fbf2d 0%, #1a8a18 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .reward-button {
+            font-family: "Inknut Antiqua", serif;
+        }
+
+        /* Header styles */
+        .header {
+            background-color: rgba(217, 217, 217, 0.9);
+            display: flex;
+            padding: 15px 5%;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-text {
+            color: #0b5214;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* Main content styles */
+        .main-content {
+            width: 100%;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .banner-image {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 40px;
+            transition: transform 0.3s ease;
+        }
+        
+        .banner-image:hover { transform: scale(1.01); }
+
+        .program-title {
+            color: #fff;
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .program-description {
+            color: #f0f0f0;
+            font-size: 16px;
+            text-align: center;
+            max-width: 700px;
+            margin-bottom: 50px;
+        }
+
+        /* Section styles */
+        .section-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            width: 100%;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: 0.3s;
+        }
+
+        .section-container:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .rewards-section { flex-direction: row-reverse; }
+
+        .image-col img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%; /* Circular images look friendly */
+            object-fit: cover;
+            border: 5px solid #2fbf2d;
+        }
+
+        .content-col { flex: 1; }
+
+        .benefits-title {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #1a5e1a;
+        }
+
+        .benefits-description {
+            font-size: 15px;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        /* Reward Button */
+        .reward-button {
+            border-radius: 50px;
+            background-color: #4608ba;
+            color: #4add0a;
+            padding: 18px 60px;
+            border: 2px solid #4add0a;
+            cursor: pointer;
+            font-size: 22px;
+            margin: 40px 0;
+            transition: 0.4s;
+            box-shadow: 0 5px 15px rgba(70, 8, 186, 0.4);
+        }
+
+        .reward-button:hover {
+            background-color: #fff;
+            color: #4608ba;
+            border-color: #4608ba;
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: #d9d9d9;
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .footer-nav { display: flex; gap: 25px; }
+
+        .footer-link {
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .footer-link:hover { color: #4608ba; }
+
+        .footer-icons { display: flex; gap: 20px; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-container, .rewards-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+            .program-title { font-size: 22px; }
+            .site-footer { flex-direction: column; gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-text"><i class="fa-solid fa-leaf"></i> Eco-Reward</div> 
+    </header>
+
+    <main class="main-content">
+        <img src="https://cdn.builder.io/api/v1/image/assets/b627f3ec1c634512a3ebe5b595e4d550/452de568d16e400ef5cc3f27ef90ca004ffc698d46dee558fd06a3264066929a" alt="Eco-Rewards Banner" class="banner-image" />
+
+        <h2 class="program-title">Join the EcoRewards Program</h2>
+        <p class="program-description">
+            તમારા પર્યાવરણને અનુકૂળ આદતો માટે ઈનામો મેળવો. આજે જ અમારા ટકાઉ ભવિષ્ય માટેના અભિયાનમાં જોડાઓ.
+        </p>
+
+        <section class="section-container">
+            <div class="image-col">
+                <img src="https://cdn.builder.io/api/v1/image/assets/b627f3ec1c634512a3ebe5b595e4d550/4878a9663d55a6366bc3bb22c102ef4daf7c66f1e35f0b3f8d1eec03eb78e29b" alt="Personal Benefits" />
+            </div>
+            <div class="content-col">
+                <h3 class="benefits-title">Personal Benefits</h3>
+                <p class="benefits-description">
+                    પર્યાવરણલક્ષી જીવનશૈલી અપનાવીને તંદુરસ્ત જીવન જીવો. પ્રકૃતિને મદદ કરવાનો સંતોષ અને માનસિક શાંતિ મેળવો.
+                </p>
+            </div>
+        </section>
+
+        <section class="section-container rewards-section">
+            <div class="image-col">
+                <img src="https://cdn.builder.io/api/v1/image/assets/b627f3ec1c634512a3ebe5b595e4d550/5ed74c2e5554d208034e02cd83d37ff609c9f5ff4a886a7d52ba87d4e03a2f24" alt="Community Impact" />
+            </div>
+            <div class="content-col">
+                <h3 class="benefits-title">Community Impact</h3>
+                <p class="benefits-description">
+                    સમાન વિચારધારા ધરાવતા લોકો સાથે જોડાઓ. સામુદાયિક પહેલોમાં ભાગ લો અને તમારી સફળતાની વાર્તાઓ દુનિયા સાથે શેર કરો.
+                </p>
+            </div>
+        </section>
+
+        <a href="reward.html" style="text-decoration: none;">
+            <button class="reward-button">Claim Reward</button>
+        </a>
+    </main>
+
+    <footer class="site-footer">
+        <nav class="footer-nav">
+            <a href="under.html" class="footer-link">About us</a>
+            <a href="under.html" class="footer-link">Contact</a>
+            <a href="under.html" class="footer-link">Privacy Policy</a>
+        </nav>
+        <div class="footer-icons">
+            <a href="under.html" style="color:#000"><i class="fa-brands fa-instagram fa-xl"></i></a>
+            <a href="under.html" style="color:#000"><i class="fa-brands fa-facebook fa-xl"></i></a>
+            <a href="under.html" style="color:#000"><i class="fa-brands fa-x-twitter fa-xl"></i></a>
+        </div>
+    </footer>
+</body>
+</html>

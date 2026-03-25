@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco-Reward News</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        .site-header {
+            height: 70px;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            background-color: #1b5e20;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-logo { width: 40px; height: auto; filter: brightness(0) invert(1); }
+        .brand-name { font-size: 22px; font-weight: bold; letter-spacing: 1px; }
+
+        .news-container { padding: 30px 5%; max-width: 1300px; margin: 0 auto; }
+        
+        /* News Title Banner */
+        .news-banner {
+            text-align: center;
+            border-top: 2px solid #222;
+            border-bottom: 2px solid #222;
+            padding: 20px 0;
+            margin-bottom: 40px;
+            background: #fff;
+        }
+        .section-title { 
+            color: #b71c1c; 
+            font-size: 42px; 
+            text-transform: uppercase;
+            font-family: "Inknut Antiqua", serif; 
+        }
+
+        .content-grid { 
+            display: grid; 
+            grid-template-columns: 240px 1fr 300px; 
+            gap: 30px; 
+        }
+
+        /* Sidebar Nav */
+        .navigation-sidebar {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 15px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .back-btn { 
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none; 
+            color: #2e7d32; 
+            margin-bottom: 25px; 
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .nav-menu { display: flex; flex-direction: column; gap: 8px; }
+        .nav-link { 
+            text-decoration: none; 
+            color: #555; 
+            padding: 12px 15px;
+            border-radius: 10px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+        .nav-link:hover { background-color: #f1f8e9; color: #1b5e20; }
+        .nav-link-active { background-color: #1b5e20; color: white !important; }
+
+        /* Main Article Area */
+        .main-article { 
+            background-color: #ffffff; 
+            padding: 30px; 
+            border-radius: 15px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .meta-info { font-size: 13px; color: #888; margin-bottom: 10px; text-transform: uppercase; }
+        .article-heading { color: #1a237e; font-size: 28px; margin-bottom: 20px; line-height: 1.2; font-weight: 800; }
+        .article-image { width: 100%; height: 350px; object-fit: cover; border-radius: 12px; margin-bottom: 25px; }
+        .paragraph { font-size: 17px; line-height: 1.8; color: #444; margin-bottom: 20px; }
+        
+        .info-box { 
+            background: #e8f5e9; 
+            padding: 25px; 
+            border-radius: 12px; 
+            margin: 30px 0; 
+            position: relative;
+        }
+        .info-box-title { color: #1b5e20; font-weight: bold; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+
+        /* Right Sidebar: Trending */
+        .trending-sidebar { display: flex; flex-direction: column; gap: 20px; }
+        .trending-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .trending-title { font-size: 18px; font-weight: bold; margin-bottom: 15px; border-left: 4px solid #b71c1c; padding-left: 10px; }
+        .trend-item { margin-bottom: 15px; cursor: pointer; }
+        .trend-item h5 { font-size: 14px; color: #1a237e; margin-bottom: 5px; }
+        .trend-item span { font-size: 12px; color: #999; }
+
+        .site-footer { 
+            padding: 40px 5%; 
+            background-color: #111; 
+            color: #aaa; 
+            margin-top: 60px; 
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1100px) {
+            .content-grid { grid-template-columns: 200px 1fr; }
+            .trending-sidebar { display: none; }
+        }
+        @media (max-width: 850px) {
+            .content-grid { grid-template-columns: 1fr; }
+            .navigation-sidebar { position: relative; top: 0; }
+            .nav-menu { flex-direction: row; overflow-x: auto; }
+            .section-title { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">
+            <img src="https://cdn.builder.io/api/v1/image/assets/TEMP/903c20b03517f17f6e35981319135ff19bc99b0e" alt="Logo" class="brand-logo" />
+            <h1 class="brand-name">Eco-Reward</h1>
+        </div>
+    </header>
+
+    <main class="news-container">
+        <div class="news-banner">
+            <h2 class="section-title">The Eco Gazette</h2>
+        </div>
+
+        <div class="content-grid">
+            <aside class="navigation-sidebar">
+                <a href="reward.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+                <nav class="nav-menu">
+                    <a class="nav-link" href="#"><i class="fa-solid fa-fire"></i> Top Stories</a>
+                    <a class="nav-link nav-link-active" href="#"><i class="fa-solid fa-clock"></i> Recents</a>
+                    <a class="nav-link" href="#"><i class="fa-solid fa-globe"></i> Global</a>
+                    <a class="nav-link" href="#"><i class="fa-solid fa-lightbulb"></i> Eco Tips</a>
+                </nav>
+            </aside>
+
+            <section class="main-article">
+                <div class="meta-info">Environment • March 22, 2026 • By Admin</div>
+                <h4 class="article-heading">Water Trees to Fight the Rising Heatwaves: A Call to Action</h4>
+                
+                <img src="https://cdn.builder.io/api/v1/image/assets/TEMP/fdd65cafa8c50ad2b38293b1ec56579b6ed85761" alt="Green trees" class="article-image" />
+                
+                <p class="paragraph">
+                    As temperatures soar across the globe, urban forests are our primary defense against "Heat Islands." Recent studies show that shaded areas under mature trees can be up to 10°C cooler than sun-exposed pavement.
+                </p>
+                
+                <p class="paragraph">
+                    However, during extreme heat, trees can become stressed. When they lack water, they close their stomata to conserve moisture, which unfortunately stops the cooling effect. Consistent hydration is key.
+                </p>
+
+                <div class="info-box">
+                    <h5 class="info-box-title"><i class="fa-solid fa-circle-info"></i> Did you know?</h5>
+                    <p class="paragraph" style="margin-bottom: 0;">
+                        Through <strong>transpiration</strong>, a single large oak tree can release up to 40,000 gallons of water into the atmosphere per year, significantly cooling the surrounding air.
+                    </p>
+                </div>
+
+                <a href="under.html" style="color:#d32f2f; font-weight:bold; text-decoration:none;">READ FULL STORY <i class="fa-solid fa-angles-right"></i></a>
+            </section>
+
+            <aside class="trending-sidebar">
+                <div class="trending-card">
+                    <h3 class="trending-title">Trending</h3>
+                    <div class="trend-item">
+                        <h5>New Recycling Laws in 2026</h5>
+                        <span>2 hours ago</span>
+                    </div>
+                    <div class="trend-item">
+                        <h5>Solar Energy Rewards Peak</h5>
+                        <span>5 hours ago</span>
+                    </div>
+                    <div class="trend-item">
+                        <h5>10 Tips for Plastic Free Living</h5>
+                        <span>Yesterday</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div style="max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+            <p>© 2026 Eco-Reward News Network.</p>
+            <p>Email: <a href="mailto:jeelsuthar1007@gmail.com" style="color:#4ade80;">jeelsuthar1007@gmail.com</a></p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Under Construction | Eco-Reward</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inknut Antiqua", serif;
+            background-color: #f9f9f9;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .error-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .construction-message {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+
+        .error-content {
+            margin-bottom: 40px;
+        }
+
+        .error-title {
+            font-size: 48px;
+            color: #751515;
+            margin-bottom: 10px;
+        }
+
+        .error-symbol {
+            font-size: 100px;
+            display: block;
+            margin-top: 20px;
+        }
+
+        .back-btn {
+            font-family: "Inknut Antiqua", serif;
+            font-size: 24px;
+            color: white;
+            padding: 15px 60px;
+            border-radius: 50px;
+            cursor: pointer;
+            background-color: #389444; /* Eco Green to match your theme */
+            text-decoration: none;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(56, 148, 68, 0.3);
+        }
+
+        .back-btn:hover {
+            background-color: #2d7a36;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(56, 148, 68, 0.4);
+        }
+
+        .footer {
+            padding: 20px;
+            text-align: center;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+            background: white;
+        }
+
+        /* Responsive Improvements */
+        @media (max-width: 768px) {
+            .error-title { font-size: 32px; }
+            .error-symbol { font-size: 80px; }
+            .back-btn { width: 100%; max-width: 300px; font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="error-container">
+        <section class="error-content">
+            <span class="error-symbol">🚧</span>
+            <h1 class="error-title">Under Construction</h1>
+            <p class="construction-message">
+                અમે આ પેજ પર કામ કરી રહ્યા છીએ! કૃપા કરીને થોડો સમય રાહ જુઓ અથવા હોમ પેજ પર પાછા જાઓ.
+            </p>
+        </section>
+        
+        <button class="back-btn" onclick="history.back()">Go Back</button>
+    </main>
+
+    <footer class="footer">
+        Design By <a href="https://jeel.publicvm.com" style="color:#389444; font-weight: bold; text-decoration: none;">Jeel Suthar</a>
+    </footer>
+
+</body>
+</html>

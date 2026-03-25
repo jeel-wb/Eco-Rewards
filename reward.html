@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Reward Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f7f0;
+            color: #333;
+        }
+
+        h1, h2, h3, .action-button {
+            font-family: 'Inknut Antiqua', serif;
+        }
+        
+        /* App Container */
+        .app { min-height: 100vh; display: flex; flex-direction: column; }
+        
+        /* Navigation Styles */
+        .nav {
+            min-height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            background-color: #2e7d32;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo-img { width: 50px; height: auto; filter: brightness(0) invert(1); }
+        .logo-text { color: white; font-size: 22px; }
+        
+        .nav-links { display: flex; gap: 15px; }
+        .nav-link {
+            text-decoration: none;
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+            padding: 10px 18px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+        
+        .nav-link:hover, .active-link {
+            color: white;
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+        }
+        
+        /* Content Styles */
+        .content {
+            display: flex;
+            gap: 25px;
+            padding: 30px 5%;
+            flex: 1;
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .reward-section, .available-rewards {
+            border-radius: 20px;
+            padding: 25px;
+            flex: 1;
+            background-color: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: #2e7d32;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+        
+        /* Stats Card */
+        .reward-card {
+            padding: 20px;
+            background: linear-gradient(145deg, #ffffff, #f9f9f9);
+            border-radius: 15px;
+        }
+        
+        .reward-item { margin-bottom: 25px; }
+        .item-title { color: #666; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+        .item-value { font-size: 24px; color: #1b5e20; }
+        
+        /* Progress Bar */
+        .progress-container { margin-top: 10px; }
+        .progress-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+        .progress-bar {
+            height: 12px;
+            border-radius: 10px;
+            background-color: #eee;
+            overflow: hidden;
+        }
+        .progress {
+            width: 53%;
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #81c784);
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.4);
+        }
+        
+        /* Action Buttons */
+        .action-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
+        .action-button {
+            color: white;
+            font-size: 14px;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            background-color: #c62828;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .action-button i { font-size: 20px; }
+        .action-button:hover { background-color: #b71c1c; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(198, 40, 40, 0.3); }
+        
+        /* Reward Cards Item */
+        .reward-card-item {
+            margin-bottom: 15px;
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            border: 1px solid #f0f0f0;
+            transition: 0.2s;
+        }
+        .reward-card-item:hover { border-color: #4caf50; transform: translateX(5px); }
+        
+        .reward-img { width: 70px; height: 70px; border-radius: 12px; object-fit: cover; }
+        .reward-details { margin-left: 15px; flex: 1; }
+        .reward-name { font-size: 16px; font-weight: bold; margin-bottom: 4px; }
+        .reward-points { font-size: 13px; color: #2e7d32; font-weight: 600; }
+        
+        .redeem-button {
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background-color: #1a237e;
+            cursor: pointer;
+            font-weight: bold;
+            border: none;
+            transition: 0.2s;
+        }
+        .redeem-button:hover { background-color: #0d47a1; }
+
+        .redee-button { background-color: #eee; color: #999; cursor: not-allowed; padding: 8px 16px; border-radius: 20px; border: none; font-weight: bold; }
+        
+        /* Footer */
+        .footer {
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1b5e20;
+            color: white;
+            margin-top: auto;
+        }
+        .footer-link { color: #a5d6a7; text-decoration: none; font-size: 12px; }
+        
+        /* Responsive */
+        @media (max-width: 991px) {
+            .hamburger { display: block; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px; left: 0; width: 100%;
+                background-color: #2e7d32;
+                padding: 20px;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            }
+            .nav-links.active { display: flex; }
+            .content { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+  <div class="app">
+    <header class="nav">
+      <div class="logo">
+        <img src="https://cdn.builder.io/api/v1/image/assets/TEMP/903c20b03517f17f6e35981319135ff19bc99b0e" alt="Logo" class="logo-img">
+        <h1 class="logo-text">Eco-Reward</h1>
+      </div>
+      <button class="hamburger" aria-label="Toggle menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav class="nav-links">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="reward.html" class="nav-link active-link">Rewards</a>
+        <a href="profail.html" class="nav-link">Profile</a>
+      </nav>
+    </header>
+
+    <main class="content">
+      <section class="reward-section">
+        <h2 class="section-title"><i class="fas fa-medal"></i> My Status</h2>
+        <div class="reward-card">
+          <div class="reward-item">
+            <h3 class="item-title">Total Balance</h3>
+            <p class="item-value">1,250 <small style="font-size: 14px;">Points</small></p>
+          </div>
+          <div class="reward-item">
+            <h3 class="item-title">Member Rank</h3>
+            <p class="item-value" style="color: #fbc02d;">Gold Level</p>
+          </div>
+          <div class="reward-item">
+            <div class="progress-label">
+                <span>Progress to Platinum</span>
+                <span>53%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress"></div>
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button class="action-button" onclick="location.href='lead.html'"><i class="fas fa-trophy"></i>Leaderboard</button>
+            <button class="action-button" onclick="location.href='game.html'"><i class="fas fa-gamepad"></i>Play Game</button>
+            <button class="action-button" style="grid-column: span 2; background-color: #2e7d32;" onclick="location.href='news.html'"><i class="fas fa-newspaper"></i>Eco News</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="available-rewards">
+        <h2 class="section-title"><i class="fas fa-shopping-bag"></i> Marketplace</h2>
+        <div class="rewards-container">
+          <article class="reward-card-item">
+            <img src="https://cdn.builder.io/api/v1/image/assets/TEMP/49f420a735a33a384c70c249b892bb8ae56b805d" alt="Gift Card" class="reward-img">
+            <div class="reward-details">
+              <h3 class="reward-name">$10 Gift Card</h3>
+              <p class="reward-points">500 Points</p>
+            </div>
+            <button class="redeem-button" onclick="location.href='under.html'">Redeem</button>
+          </article>
+
+          <article class="reward-card-item">
+            <img src="https://cdn.builder.io/api/v1/image/assets/TEMP/6538f3095ee4b58b57fa2bf5fc78504c8d685b8d" alt="Water Bottle" class="reward-img">
+            <div class="reward-details">
+              <h3 class="reward-name">Steel Bottle</h3>
+              <p class="reward-points">700 Points</p>
+            </div>
+            <button class="redeem-button" onclick="location.href='under.html'">Redeem</button>
+          </article>
+
+          <article class="reward-card-item">
+            <img src="https://cdn.builder.io/api/v1/image/assets/TEMP/8cc6faa7da3525d1c797587da56bd86cd781e927" alt="Bamboo Utensils" class="reward-img">
+            <div class="reward-details">
+              <h3 class="reward-name">Bamboo Set</h3>
+              <p class="reward-points">1500 Points required</p>
+            </div>
+            <button class="redee-button">Locked</button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-text">
+        <p>© 2026 Eco Reward. Greener planet, better life.</p>
+        <p style="font-size: 11px; opacity: 0.7;">Support: jeelsuthar1007@gmail.com</p>
+      </div>
+      <a href="under.html" class="footer-link">Privacy Policy</a>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelector('.hamburger').addEventListener('click', function() {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

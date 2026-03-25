@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eco-Reward | Leave Registration?</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inknut Antiqua", serif;
+            background-color: #2fbf2d; /* Green background from your theme */
+        }
+
+        .confirmation-dialog {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .dialog-card {
+            background-color: #ffffff; /* White background for better readability */
+            border-radius: 30px;
+            padding: 50px 30px;
+            width: 100%;
+            max-width: 700px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+
+        .dialog-text {
+            color: #333;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            line-height: 1.4;
+        }
+
+        .dialog-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap; /* Wraps buttons on small screens */
+        }
+
+        .btn {
+            width: 200px;
+            padding: 15px 0;
+            border-radius: 15px;
+            font-size: 22px;
+            font-family: "Inknut Antiqua", serif;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        /* Red for 'Yes' (Danger/Exit action) */
+        .yes-button {
+            background-color: #ff4d4d;
+            color: white;
+            box-shadow: 0 4px 0 #cc0000;
+        }
+
+        .yes-button:hover {
+            background-color: #ff3333;
+            transform: translateY(-2px);
+        }
+
+        /* Green for 'No' (Safe/Stay action) */
+        .no-button {
+            background-color: #389444;
+            color: white;
+            box-shadow: 0 4px 0 #26632e;
+        }
+
+        .no-button:hover {
+            background-color: #2d7a36;
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 640px) {
+            .dialog-card {
+                padding: 30px 20px;
+            }
+
+            .dialog-text {
+                font-size: 20px;
+                margin-bottom: 30px;
+            }
+
+            .btn {
+                width: 100%; /* Full width buttons on mobile */
+                font-size: 18px;
+            }
+            
+            .dialog-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="confirmation-dialog">
+        <article class="dialog-card">
+            <p class="dialog-text">Are you sure you want to leave the registration?</p>
+            <div class="dialog-buttons">
+                <a href="index.html" class="btn yes-button">Yes, Leave</a>
+                <a href="Regi.html" class="btn no-button">No, Stay</a>
+            </div>
+        </article>
+    </main>
+
+</body>
+</html>
